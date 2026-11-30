@@ -1,0 +1,274 @@
+{
+ "settings": {
+  "brand": {
+   "name": "TRIP PAD",
+   "tagline": "Mouse pads de edición limitada",
+   "slogan": "Built for the desk. Made for the street.",
+   "parent": "MITTO",
+   "drop": "DROP 001",
+   "whatsapp": "593991633902",
+   "email": "fabricionoboa80@gmail.com",
+   "instagram": "",
+   "city": "Ecuador",
+   "announcement": "DROP 001 DISPONIBLE · PAGO POR TRANSFERENCIA · EDICIÓN LIMITADA"
+  },
+  "bank": {
+   "bank": "Banco Pichincha",
+   "type": "Cuenta transaccional (ahorros)",
+   "number": "2204906371",
+   "holder": "Fabricio Noboa",
+   "idnum": "",
+   "email": "fabricionoboa80@gmail.com"
+  }
+ },
+ "categories": [
+  {
+   "id": "dark",
+   "name": "DARK SERIES",
+   "description": "Fondos negros, contraste brutal.",
+   "color": "black",
+   "icon": "cube",
+   "sort": 0,
+   "active": true
+  },
+  {
+   "id": "street",
+   "name": "STREET ART",
+   "description": "Ilustración urbana, color y actitud.",
+   "color": "red",
+   "icon": "cube",
+   "sort": 10,
+   "active": true
+  },
+  {
+   "id": "arcade",
+   "name": "ARCADE / 8-BIT",
+   "description": "Pixel art y nostalgia de consola.",
+   "color": "green",
+   "icon": "cube",
+   "sort": 20,
+   "active": true
+  },
+  {
+   "id": "cinema",
+   "name": "CINEMA",
+   "description": "Personajes y escenas de pantalla grande.",
+   "color": "grey",
+   "icon": "cube",
+   "sort": 30,
+   "active": true
+  }
+ ],
+ "products": [
+  {
+   "id": "gold-grill",
+   "category_id": "dark",
+   "name": "GOLD GRILL",
+   "description": "Grillz, cadena y lengua sobre negro profundo. La pieza más pesada del drop. Impresión full print de borde a borde, superficie de tela para un deslizamiento suave y base antideslizante.",
+   "price": 15.0,
+   "images": [
+    "img/productos/gold-grill.webp"
+   ],
+   "art": null,
+   "active": true,
+   "featured": true,
+   "sort": 0
+  },
+  {
+   "id": "two-faces",
+   "category_id": "dark",
+   "name": "TWO FACES",
+   "description": "Retrato con dos máscaras rojas y un halo de espinas en neón. Impresión full print de borde a borde, superficie de tela para un deslizamiento suave y base antideslizante.",
+   "price": 15.0,
+   "images": [
+    "img/productos/two-faces.webp"
+   ],
+   "art": null,
+   "active": true,
+   "featured": true,
+   "sort": 10
+  },
+  {
+   "id": "dragon-sigil",
+   "category_id": "dark",
+   "name": "DRAGON SIGIL",
+   "description": "Emblema de dragón de tres cabezas en rojo sangre sobre negro. Impresión full print de borde a borde, superficie de tela para un deslizamiento suave y base antideslizante.",
+   "price": 15.0,
+   "images": [
+    "img/productos/dragon-sigil.webp"
+   ],
+   "art": null,
+   "active": true,
+   "featured": false,
+   "sort": 20
+  },
+  {
+   "id": "undead",
+   "category_id": "dark",
+   "name": "UNDEAD",
+   "description": "Horda zombie en verde ácido. Para setups que no duermen. Impresión full print de borde a borde, superficie de tela para un deslizamiento suave y base antideslizante.",
+   "price": 15.0,
+   "images": [
+    "img/productos/undead.webp"
+   ],
+   "art": null,
+   "active": true,
+   "featured": false,
+   "sort": 30
+  },
+  {
+   "id": "green-smoke",
+   "category_id": "dark",
+   "name": "GREEN SMOKE",
+   "description": "Calaveras, humo y ciudad en verde militar. Impresión full print de borde a borde, superficie de tela para un deslizamiento suave y base antideslizante.",
+   "price": 15.0,
+   "images": [
+    "img/productos/green-smoke.webp"
+   ],
+   "art": null,
+   "active": true,
+   "featured": false,
+   "sort": 40
+  },
+  {
+   "id": "hell-ride",
+   "category_id": "street",
+   "name": "HELL RIDE",
+   "description": "Piloto esqueleto, lowrider rojo y un ojo con alas sobre llamas. Impresión full print de borde a borde, superficie de tela para un deslizamiento suave y base antideslizante.",
+   "price": 15.0,
+   "images": [
+    "img/productos/hell-ride.webp"
+   ],
+   "art": null,
+   "active": true,
+   "featured": true,
+   "sort": 0
+  },
+  {
+   "id": "doble-porcion",
+   "category_id": "street",
+   "name": "DOBLE PORCIÓN",
+   "description": "Ilustración maximalista: cadenas de oro, fichas y caos total. Impresión full print de borde a borde, superficie de tela para un deslizamiento suave y base antideslizante.",
+   "price": 15.0,
+   "images": [
+    "img/productos/doble-porcion.webp"
+   ],
+   "art": null,
+   "active": true,
+   "featured": true,
+   "sort": 10
+  },
+  {
+   "id": "dont-wanna-wake-up",
+   "category_id": "street",
+   "name": "DON'T WANNA WAKE UP",
+   "description": "Línea azul cobalto sobre fondo crema. Clean y con actitud. Impresión full print de borde a borde, superficie de tela para un deslizamiento suave y base antideslizante.",
+   "price": 15.0,
+   "images": [
+    "img/productos/dont-wanna-wake-up.webp"
+   ],
+   "art": null,
+   "active": true,
+   "featured": false,
+   "sort": 20
+  },
+  {
+   "id": "hora-de-brillar",
+   "category_id": "street",
+   "name": "HORA DE BRILLAR",
+   "description": "Trazo blanco y fuego sobre negro: es tu hora de brillar. Impresión full print de borde a borde, superficie de tela para un deslizamiento suave y base antideslizante.",
+   "price": 15.0,
+   "images": [
+    "img/productos/hora-de-brillar.webp"
+   ],
+   "art": null,
+   "active": true,
+   "featured": false,
+   "sort": 30
+  },
+  {
+   "id": "vacio-existencial",
+   "category_id": "street",
+   "name": "VACÍO EXISTENCIAL",
+   "description": "Cómic vintage en rojo y azul. Pruebe: materialismo. Impresión full print de borde a borde, superficie de tela para un deslizamiento suave y base antideslizante.",
+   "price": 15.0,
+   "images": [
+    "img/productos/vacio-existencial.webp"
+   ],
+   "art": null,
+   "active": true,
+   "featured": false,
+   "sort": 40
+  },
+  {
+   "id": "player-two",
+   "category_id": "arcade",
+   "name": "PLAYER TWO",
+   "description": "Pantalla de selección de peleadores en 8-bit neón. Impresión full print de borde a borde, superficie de tela para un deslizamiento suave y base antideslizante.",
+   "price": 15.0,
+   "images": [
+    "img/productos/player-two.webp"
+   ],
+   "art": null,
+   "active": true,
+   "featured": false,
+   "sort": 0
+  },
+  {
+   "id": "high-score",
+   "category_id": "arcade",
+   "name": "HIGH SCORE",
+   "description": "Cielo azul, patos y puntaje. Nostalgia de consola clásica. Impresión full print de borde a borde, superficie de tela para un deslizamiento suave y base antideslizante.",
+   "price": 15.0,
+   "images": [
+    "img/productos/high-score.webp"
+   ],
+   "art": null,
+   "active": true,
+   "featured": false,
+   "sort": 10
+  },
+  {
+   "id": "the-chemist",
+   "category_id": "arcade",
+   "name": "THE CHEMIST",
+   "description": "Retrato pixel art sobre turquesa. Impresión full print de borde a borde, superficie de tela para un deslizamiento suave y base antideslizante.",
+   "price": 15.0,
+   "images": [
+    "img/productos/the-chemist.webp"
+   ],
+   "art": null,
+   "active": true,
+   "featured": false,
+   "sort": 20
+  },
+  {
+   "id": "black-suits",
+   "category_id": "cinema",
+   "name": "BLACK SUITS",
+   "description": "Dos agentes de traje negro en una ciudad de noche. Impresión full print de borde a borde, superficie de tela para un deslizamiento suave y base antideslizante.",
+   "price": 15.0,
+   "images": [
+    "img/productos/black-suits.webp"
+   ],
+   "art": null,
+   "active": true,
+   "featured": false,
+   "sort": 0
+  },
+  {
+   "id": "bandana",
+   "category_id": "cinema",
+   "name": "BANDANA",
+   "description": "Ilustración estilo videojuego en tonos tierra. Impresión full print de borde a borde, superficie de tela para un deslizamiento suave y base antideslizante.",
+   "price": 15.0,
+   "images": [
+    "img/productos/bandana.webp"
+   ],
+   "art": null,
+   "active": true,
+   "featured": false,
+   "sort": 10
+  }
+ ]
+}

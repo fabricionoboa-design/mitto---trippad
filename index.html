@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRIP PAD — Mouse pads de edición limitada</title>
+<meta name="description" content="TRIP PAD: mouse pads de edición limitada con arte urbano, cine y arcade. Una marca de MITTO.">
+<meta name="theme-color" content="#0A0A0A">
+<meta property="og:title" content="TRIP PAD — Built for the desk. Made for the street.">
+<meta property="og:description" content="Mouse pads de edición limitada. DROP 001 disponible.">
+<meta property="og:image" content="img/og.jpg">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div id="root">
+  <div class="loading"><span class="wm">TRIP PAD</span><p>Loading…</p></div>
+</div>
+
+<div class="overlay" id="ov" data-act="close"></div>
+<aside class="drawer" id="drawer" aria-label="Bag">
+  <div class="drawer-head"><h3 id="carthead">BAG</h3><button class="x" data-act="close" aria-label="Cerrar">×</button></div>
+  <div class="drawer-body" id="cartbody"></div>
+  <div class="drawer-foot" id="cartfoot"></div>
+</aside>
+<div class="modal" id="modal" role="dialog" aria-modal="true"></div>
+<button class="cartbar" id="cartbar" data-act="cart"></button>
+<div class="toast" id="toast" role="status"></div>
+
+<script type="module" src="js/store.js"></script>
+</body>
+</html>
