@@ -486,6 +486,8 @@ function viewAjustes() {
     f('slogan', 'Eslogan (portada)', b.slogan) + f('tagline', 'Descripción corta', b.tagline) +
     '<div class="row">' + f('drop', 'Nombre del drop (ej. DROP 001)', b.drop) + f('parent', 'Marca madre', b.parent) + '</div>' +
     f('announcement', 'Barra de anuncios (arriba de la tienda)', b.announcement) +
+    '<div class="field"><label>Detalles del pad (una línea por dato, formato "Nombre: valor")</label><textarea name="specs" rows="5">' + esc(b.specs || 'Medidas: 25 × 21 cm (estándar)\nGrosor: 3 mm\nImpresión: Sublimada a todo color\nSuperficie: Tela de deslizamiento suave\nBase: Caucho antideslizante') + '</textarea></div>' +
+    '<div class="field"><label>Información de entrega</label><textarea name="delivery" rows="3">' + esc(b.delivery || 'Entregas en el norte de Quito, en las paradas del Metro desde El Labrador hasta La Carolina (El Labrador, Jipijapa, Iñaquito y La Carolina). Escríbenos por WhatsApp para coordinar el día y la hora.') + '</textarea></div>' +
     '<div class="row3">' + f('whatsapp', 'WhatsApp (con 593, sin +)', b.whatsapp, 'inputmode="tel"') + f('instagram', 'Instagram (sin @)', b.instagram) + f('email', 'Correo', b.email, 'type="email"') + '</div>' +
     '<button class="btn btn-primary" type="submit">Guardar marca y contacto</button></form>';
 }

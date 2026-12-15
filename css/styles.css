@@ -141,6 +141,14 @@ h1,h2,h3,h4,h5{font-family:var(--display);font-weight:800;text-transform:upperca
 .copy{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--ink);padding:4px 8px}
 .copy:hover{background:var(--ink);color:#fff}
 
+/* Detalles y entrega */
+.deliv{border:1px solid var(--ink);background:#fff;padding:16px 18px;margin-top:12px;font-size:13.5px}
+.deliv .eyebrow{margin-bottom:6px}
+.deliv p:not(.eyebrow){margin-bottom:8px}
+.specs-row{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px);align-items:start;margin-top:clamp(40px,5vw,64px)}
+.specs-row .deliv{margin-top:0}
+@media (max-width:820px){.specs-row{grid-template-columns:1fr}}
+
 /* Footer */
 .ftr{background:var(--ink);color:var(--bg);padding:clamp(48px,6vw,80px) var(--pad) 22px;overflow:hidden}
 .ftr-cols{display:grid;grid-template-columns:repeat(3,1fr) 1.4fr;gap:28px}
