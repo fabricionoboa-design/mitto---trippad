@@ -34,11 +34,11 @@ const priceHtml = (p) => isQuote(p) ? 'CONSULTAR' : (onSale(p) ? '<s>' + money(p
 const wa = (text) => waLink(brand().whatsapp, text);
 const pad = (n) => String(n).padStart(2, '0');
 const DEFAULT_SPECS = 'Medidas: 25 × 21 cm (estándar)\nGrosor: 3 mm\nImpresión: Sublimada a todo color\nSuperficie: Tela de deslizamiento suave\nBase: Caucho antideslizante';
-const DEFAULT_DELIVERY = 'Entregas en el norte de Quito, en las paradas del Metro desde El Labrador hasta La Carolina (El Labrador, Jipijapa, Iñaquito y La Carolina). Escríbenos por WhatsApp para coordinar el día y la hora.';
+const DEFAULT_DELIVERY = 'Entrega gratis en el sector La Pradera (Quito), cerca de la parada del Metro La Carolina, frente al Mall El Jardín. No hacemos entregas a domicilio. Después de tu compra escríbenos por WhatsApp para coordinar el día y la hora.';
 const specs = () => String(brand().specs || DEFAULT_SPECS).split('\n').map((l) => l.trim()).filter(Boolean).map((l) => { const i = l.indexOf(':'); return i > 0 ? [l.slice(0, i).trim(), l.slice(i + 1).trim()] : ['', l]; });
 const delivery = () => brand().delivery || DEFAULT_DELIVERY;
 const deliveryBox = () => '<div class="deliv"><p class="eyebrow">Entrega</p><p>' + esc(delivery()) + '</p>' +
-  (brand().whatsapp ? '<a class="link" href="' + wa('Hola ' + (brand().name || 'TRIP PAD') + ', quiero coordinar la entrega de mi pedido.') + '" target="_blank" rel="noopener">WhatsApp ' + esc(prettyPhone(brand().whatsapp)) + '</a>' : '') + '</div>';
+  (brand().whatsapp ? '<a class="link" href="' + wa('Hola ' + (brand().name || 'TRIP PAD') + ', quiero coordinar la entrega de mi pedido en La Pradera.') + '" target="_blank" rel="noopener">WhatsApp ' + esc(prettyPhone(brand().whatsapp)) + '</a>' : '') + '</div>';
 const bigType = (txt) => '<svg viewBox="0 0 1000 190" preserveAspectRatio="xMidYMid meet"><text x="500" y="160" text-anchor="middle" font-size="200" textLength="980" lengthAdjust="spacingAndGlyphs">' + esc(String(txt).toUpperCase()) + '</text></svg>';
 const wordmark = (cls = '') => '<span class="wm ' + cls + '">' + esc(brand().name || 'TRIP PAD') + '</span>';
 
@@ -128,7 +128,7 @@ function render() {
     '<li><b>01</b><h4>Elige</h4><p>Abre el diseño que te guste y agrégalo a tu bag.</p></li>' +
     '<li><b>02</b><h4>Confirma</h4><p>Compra como invitado o con tu cuenta para seguir tus pedidos.</p></li>' +
     '<li><b>03</b><h4>Transfiere</h4><p>Paga por transferencia a nuestra cuenta del ' + esc(bank().bank || 'banco') + '.</p></li>' +
-    '<li><b>04</b><h4>Coordina la entrega</h4><p>Mándanos el comprobante por WhatsApp y acordamos la parada del Metro.</p></li></ol>' +
+    '<li><b>04</b><h4>Coordina la entrega</h4><p>Mándanos el comprobante por WhatsApp y coordinamos día y hora en La Pradera. Entrega gratis.</p></li></ol>' +
     '<div class="specs-row"><div><p class="eyebrow">Detalles del pad</p><ul class="dperks">' + specs().map(([k, v]) => '<li><span>' + esc(k || 'Detalle') + '</span><b>' + esc(v) + '</b></li>').join('') + '</ul></div>' + deliveryBox() + '</div>' +
     '<div class="pay"><div><p class="eyebrow">Pago</p><h3>Transferencia bancaria</h3><p class="muted">Escribe tu código de pedido en la descripción de la transferencia y envíanos el comprobante por WhatsApp.</p>' +
     '<a class="btn" href="' + wa('Hola ' + name + ', adjunto mi comprobante de pago.') + '" target="_blank" rel="noopener">Enviar comprobante ' + ARROW + '</a></div>' + bankCard() + '</div></section>';
@@ -303,8 +303,8 @@ function checkout() {
   openModal('<h3>Finalizar compra</h3><p class="sub">Déjanos tus datos para preparar tu pedido.</p>' + top +
     '<form id="cform"><div class="field"><label>Nombre completo</label><input name="name" required autocomplete="name" value="' + esc(pr.full_name || '') + '"></div>' +
     '<div class="row2"><div class="field"><label>Teléfono / WhatsApp</label><input name="phone" required inputmode="tel" autocomplete="tel" value="' + esc(pr.phone || '') + '"></div>' +
-    '<div class="field"><label>Ciudad</label><input name="city" required autocomplete="address-level2" value="' + esc(pr.city || '') + '"></div></div>' +
-    '<div class="field"><label>Parada del Metro o punto de entrega (opcional)</label><input name="address" autocomplete="street-address" value="' + esc(pr.address || '') + '"></div>' +
+    '<div class="field"><label>Ciudad (opcional)</label><input name="city" autocomplete="address-level2" value="' + esc(pr.city || 'Quito') + '"></div></div>' +
+    '<div class="field"><label>¿Cuándo podrías retirar? (día y hora aproximados, opcional)</label><input name="address" placeholder="Ej.: martes después de las 18:00"></div>' +
     (!S.user ? '<div class="field"><label>Correo (opcional)</label><input name="email" type="email" autocomplete="email"></div>' : '') +
     '<div class="field"><label>Notas para tu pedido (opcional)</label><textarea name="notes" rows="3"></textarea></div>' +
     '<div class="summary">' + lines + '<div style="border-top:1px solid var(--line);margin-top:8px;padding-top:8px"><b>Total</b><b>' + money(cartTotal()) + '</b></div></div>' +
@@ -337,7 +337,7 @@ async function submitOrder(form) {
 function paymentModal(code, total, customer, itemsText, notes) {
   const msg = 'Hola ' + brand().name + ', confirmo mi pedido ' + code + ':\n' + (itemsText || '') + '\nTotal: ' + money(total) +
     '\n\nNombre: ' + customer.name + '\nTeléfono: ' + customer.phone + (customer.city ? '\nCiudad: ' + customer.city : '') +
-    (customer.address ? '\nPunto de entrega: ' + customer.address : '') + (notes ? '\nNotas: ' + notes : '') +
+    (customer.address ? '\nPuedo retirar: ' + customer.address : '') + (notes ? '\nNotas: ' + notes : '') +
     '\n\nYa realicé la transferencia al ' + bank().bank + '. Adjunto el comprobante.';
   openModal('<h3>¡Pedido registrado!</h3><p class="sub">Tu código de pedido es <span class="code">' + esc(code) + '</span></p>' +
     '<p style="margin-bottom:12px">Transfiere <b>' + money(total) + '</b> a la siguiente cuenta y escribe tu código en la descripción:</p>' + bankCard() +
