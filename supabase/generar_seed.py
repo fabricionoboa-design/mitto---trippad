@@ -14,8 +14,8 @@ for c in d['categories']:
                f"({q(c['id'])}, {q(c['name'])}, {q(c['description'])}, {q(c['color'])}, {q(c['icon'])}, {c['sort']}, {str(c['active']).lower()}) on conflict (id) do nothing;")
 out.append("")
 for p in d['products']:
-    out.append("insert into public.products (id, category_id, name, description, price, images, art, active, featured, sort) values "
-               f"({q(p['id'])}, {q(p['category_id'])}, {q(p['name'])}, {q(p['description'])}, {p['price']}, {arr(p['images'])}, {q(p.get('art'))}, "
+    out.append("insert into public.products (id, category_id, name, description, price, compare_price, images, art, active, featured, sort) values "
+               f"({q(p['id'])}, {q(p['category_id'])}, {q(p['name'])}, {q(p['description'])}, {p['price']}, {p.get('compare_price') or 'null'}, {arr(p['images'])}, {q(p.get('art'))}, "
                f"{str(p['active']).lower()}, {str(p['featured']).lower()}, {p['sort']}) on conflict (id) do nothing;")
 seed = "\n".join(out) + "\n"
 (root / 'supabase/seed.sql').write_text(seed, encoding='utf-8')

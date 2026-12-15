@@ -313,6 +313,7 @@ function productModal(id) {
     '<div class="field"><label>Nombre</label><input name="name" required maxlength="120" value="' + esc(p.name) + '"></div>' +
     '<div class="field"><label>Descripción</label><textarea name="description" rows="3" maxlength="600">' + esc(p.description) + '</textarea></div>' +
     '<div class="row"><div class="field"><label>Precio (USD) · 0 = bajo cotización</label><input name="price" type="number" min="0" step="0.01" required value="' + esc(p.price) + '"></div>' +
+    '<div class="field"><label>Precio anterior, tachado (vacío = sin promo)</label><input name="compare_price" type="number" min="0" step="0.01" value="' + esc(p.compare_price ?? '') + '"></div></div><div class="row">' +
     '<div class="field"><label>Categoría</label><select name="category_id">' + A.categories.map((c) => '<option value="' + esc(c.id) + '"' + (c.id === p.category_id ? ' selected' : '') + '>' + esc(c.name) + '</option>').join('') + '</select></div></div>' +
     '<label class="check"><input type="checkbox" name="active"' + (p.active ? ' checked' : '') + '> Visible en la tienda</label>' +
     '<label class="check"><input type="checkbox" name="featured"' + (p.featured ? ' checked' : '') + '> Destacado (aparece en la portada)</label>' +
@@ -367,6 +368,7 @@ async function saveProduct(form) {
   const isNew = !form.dataset.id;
   const row = {
     name: f.name, description: f.description, price: Math.max(0, Number(f.price) || 0),
+    compare_price: Number(f.compare_price) > 0 ? Number(f.compare_price) : null,
     category_id: f.category_id || null, active: f.active, featured: f.featured, images: editImgs,
   };
   if (isNew) {

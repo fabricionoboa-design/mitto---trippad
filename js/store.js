@@ -29,6 +29,8 @@ const prod = (id) => S.products.find((p) => p.id === id);
 const placeholder = (p) => 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="#E9E8E4"/><rect x="70" y="70" width="260" height="260" rx="14" fill="#0A0A0A"/><text x="200" y="208" fill="#fff" font-family="Arial Black,Arial" font-weight="900" font-size="22" text-anchor="middle">' + String(p?.name || 'TRIP PAD').replace(/[<&>]/g, '') + '</text></svg>');
 const mainImg = (p) => (p.images && p.images.length ? imgUrl(p.images[0]) : placeholder(p));
 const isQuote = (p) => !(Number(p.price) > 0);
+const onSale = (p) => !isQuote(p) && Number(p.compare_price) > Number(p.price);
+const priceHtml = (p) => isQuote(p) ? 'CONSULTAR' : (onSale(p) ? '<s>' + money(p.compare_price) + '</s> ' : '') + '<span class="' + (onSale(p) ? 'sale' : '') + '">' + money(p.price) + '</span>';
 const wa = (text) => waLink(brand().whatsapp, text);
 const pad = (n) => String(n).padStart(2, '0');
 const DEFAULT_SPECS = 'Medidas: 25 × 21 cm (estándar)\nGrosor: 3 mm\nImpresión: Sublimada a todo color\nSuperficie: Tela de deslizamiento suave\nBase: Caucho antideslizante';
@@ -69,9 +71,9 @@ function productCard(p, i) {
   return '<article class="pcard">' +
     '<button class="pimg" data-view="' + esc(p.id) + '" aria-label="' + esc(p.name) + '"><img src="' + mainImg(p) + '" alt="' + esc(p.name) + '" loading="lazy">' +
     (p.images && p.images[1] ? '<img class="alt" src="' + imgUrl(p.images[1]) + '" alt="" loading="lazy">' : '') +
-    '<span class="pidx">' + pad(i + 1) + '</span>' + (p.featured ? '<span class="ptag">NEW</span>' : '') + '</button>' +
+    '<span class="pidx">' + pad(i + 1) + '</span>' + (onSale(p) ? '<span class="ptag sale">PROMO</span>' : (p.featured ? '<span class="ptag">NEW</span>' : '')) + '</button>' +
     '<div class="pmeta"><div><h3 data-view="' + esc(p.id) + '">' + esc(p.name) + '</h3><small>' + esc(c.name) + '</small></div>' +
-    '<span class="pprice">' + (isQuote(p) ? 'CONSULTAR' : money(p.price)) + '</span></div>' +
+    '<span class="pprice">' + priceHtml(p) + '</span></div>' +
     (isQuote(p) ? '' : '<button class="quick" data-quick="' + esc(p.id) + '">+ AGREGAR</button>') +
     '</article>';
 }
@@ -245,7 +247,7 @@ function productDetail(id, keep) {
   const thumbs = imgs.length > 1 ? '<div class="thumbs">' + imgs.map((u, i) => '<button class="thumb' + (i === dIdx ? ' on' : '') + '" data-thumb="' + i + '" data-pid="' + esc(p.id) + '"><img src="' + u + '" alt=""></button>').join('') + '</div>' : '';
   const related = S.products.filter((x) => x.id !== p.id && x.category_id === p.category_id).concat(S.products.filter((x) => x.id !== p.id && x.category_id !== p.category_id)).slice(0, 4);
   const rel = related.length ? '<div class="related"><p class="eyebrow">También te puede gustar</p><div class="rel-row">' + related.map((r) =>
-    '<button class="rel" data-view="' + esc(r.id) + '"><img src="' + mainImg(r) + '" alt=""><span>' + esc(r.name) + '</span><b>' + (isQuote(r) ? 'Consultar' : money(r.price)) + '</b></button>').join('') + '</div></div>' : '';
+    '<button class="rel" data-view="' + esc(r.id) + '"><img src="' + mainImg(r) + '" alt=""><span>' + esc(r.name) + '</span><b>' + priceHtml(r) + '</b></button>').join('') + '</div></div>' : '';
   const buy = quote
     ? '<a class="btn btn-full" href="' + wa('Hola ' + b.name + ', quiero consultar por: ' + p.name) + '" target="_blank" rel="noopener">Consultar por WhatsApp ' + ARROW + '</a>'
     : '<div class="dqty"><span>Cantidad</span><div class="qty"><button data-dq="-1" aria-label="Menos">−</button><b id="dqv">' + dQty + '</b><button data-dq="1" aria-label="Más">+</button></div></div>' +
@@ -256,7 +258,7 @@ function productDetail(id, keep) {
     (imgs.length > 1 ? '<button class="dnav prev" data-dnav="-1" data-pid="' + esc(p.id) + '" aria-label="Anterior">‹</button><button class="dnav next" data-dnav="1" data-pid="' + esc(p.id) + '" aria-label="Siguiente">›</button><span class="dcount">' + (dIdx + 1) + ' / ' + imgs.length + '</span>' : '') +
     '</div>' + thumbs + '</div>' +
     '<div class="dinfo"><p class="eyebrow"><button class="dcat" data-filter="' + esc(c.id) + '">' + esc(c.name) + '</button> — Nº ' + pad(idx + 1) + '</p>' +
-    '<h2>' + esc(p.name) + '</h2><div class="dprice">' + (quote ? 'Precio a consultar' : money(p.price)) + '</div>' +
+    '<h2>' + esc(p.name) + '</h2><div class="dprice">' + (quote ? 'Precio a consultar' : priceHtml(p) + (onSale(p) ? ' <em class="save">Ahorras ' + money(p.compare_price - p.price) + '</em>' : '')) + '</div>' +
     '<p class="ddesc">' + esc(p.description) + '</p>' + buy +
     '<ul class="dperks">' + specs().map(([k, v]) => '<li><span>' + esc(k || 'Detalle') + '</span><b>' + esc(v) + '</b></li>').join('') +
     '<li><span>Edición</span><b>' + esc(b.drop || 'Limitada') + '</b></li><li><span>Pago</span><b>Transferencia · ' + esc(bank().bank) + '</b></li></ul>' + deliveryBox() +

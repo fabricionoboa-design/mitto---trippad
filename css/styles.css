@@ -141,6 +141,12 @@ h1,h2,h3,h4,h5{font-family:var(--display);font-weight:800;text-transform:upperca
 .copy{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--ink);padding:4px 8px}
 .copy:hover{background:var(--ink);color:#fff}
 
+/* Promoción */
+.pprice s,.dprice s,.rel s{color:var(--muted);font-weight:400;margin-right:4px}
+.sale{color:var(--red)}
+.ptag.sale{background:var(--red);color:#fff}
+.save{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:var(--red);color:#fff;padding:4px 8px;margin-left:8px;vertical-align:middle}
+
 /* Detalles y entrega */
 .deliv{border:1px solid var(--ink);background:#fff;padding:16px 18px;margin-top:12px;font-size:13.5px}
 .deliv .eyebrow{margin-bottom:6px}

@@ -67,6 +67,9 @@ create table if not exists public.orders (
 create index if not exists orders_user_idx on public.orders(user_id);
 create index if not exists orders_status_idx on public.orders(status);
 
+-- Precio anterior (se muestra tachado). Vacío = sin promoción.
+alter table public.products add column if not exists compare_price numeric(10,2) check (compare_price is null or compare_price >= 0);
+
 -- Correos que se vuelven administradores automáticamente al registrarse
 create table if not exists public.admin_emails (
   email text primary key
